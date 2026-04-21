@@ -1,17 +1,27 @@
 import java.util.Scanner;
-public class StudentGrades{
-	public static void main(String[] args){
-		Scanner in=new Scanner(System.in);
-		int students;
-		System.out.println("Enter the number of students");
-		students=in.nextInt();
-		int[] phy=new int[students];
-		int[] chem=new int[students];
-		int[] math=new int[students];
-		double[] percent=new double[students];
-		char[] grades=new char[students];
-		String[] remarks=new String[students];
-		for(int i=0;i<students;i++){
+public class StudentGrades2D {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        System.out.print("Enter number of students: ");
+        int students = sc.nextInt();
+        int[][] marks = new int[n][3]; // 2D array
+        double[] percent = new double[n];
+        char[] grades = new char[n];
+        String[] remarks = new String[n];
+        for (int i = 0; i < n; i++) {
+            System.out.println("Student " + (i + 1));
+            System.out.print("Enter Physics: ");
+            marks[i][0] = in.nextInt();
+            System.out.print("Enter Chemistry: ");
+            marks[i][1] = in.nextInt();
+            System.out.print("Enter Maths: ");
+            marks[i][2] = in.nextInt();
+            if (marks[i][0] < 0 || marks[i][1] < 0 || marks[i][2] < 0) {
+                System.out.println("Invalid input. Enter again.");
+                i--;
+                continue;
+            }
+            for(int i=0;i<students;i++){
 			System.out.println("Student: "+(i+1));
 			System.out.println("Enter Physics Marks");
 			phy[i]=in.nextInt();
